@@ -1,0 +1,41 @@
+LiSP Reference Test Vectors
+S-box: PRESENT [C,5,6,B,9,0,A,D,3,E,F,8,4,7,1,2]   Rounds: 8   Block: 128-bit   Output: 140-bit
+Test key (hex): 2B7E1516 28AED2A6 ABF71588 09CF4F3C
+Seed positions (first block): [3, 9, 17, 31, 44, 58, 77, 101]
+Container = 128-bit ciphertext + 8-bit seed + 4-bit integrity tag, interleaved at fixed positions.
+============================================================================================
+Vector 1
+  Plaintext (128b)   : 00112233445566778899AABBCCDDEEFF
+  Seed (8b)          : 21 (0x15)
+  Ciphertext (140b)  : E2369327ED737CFC752A6CB6346F0A0C3BB
+  Decryption recovers: 00112233445566778899AABBCCDDEEFF  [OK]
+  Integrity verified : True
+--------------------------------------------------------------------------------------------
+Vector 2
+  Plaintext (128b)   : FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+  Seed (8b)          : 255 (0xFF)
+  Ciphertext (140b)  : 9EC9E879D80E36B018AF71E21F0EC2853CB
+  Decryption recovers: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF  [OK]
+  Integrity verified : True
+--------------------------------------------------------------------------------------------
+Vector 3
+  Plaintext (128b)   : 00000000000000000000000000000000
+  Seed (8b)          : 0 (0x00)
+  Ciphertext (140b)  : 02AC2A664C74FCDD526246DF6AB08EA956B
+  Decryption recovers: 00000000000000000000000000000000  [OK]
+  Integrity verified : True
+--------------------------------------------------------------------------------------------
+Vector 4
+  Plaintext (128b)   : 0123456789ABCDEF0123456789ABCDEF
+  Seed (8b)          : 60 (0x3C)
+  Ciphertext (140b)  : 082EE709567D853604519ADE71C02C103B9
+  Decryption recovers: 0123456789ABCDEF0123456789ABCDEF  [OK]
+  Integrity verified : True
+--------------------------------------------------------------------------------------------
+Vector 5
+  Plaintext (128b)   : 80000000000000000000000000000000
+  Seed (8b)          : 0 (0x00)
+  Ciphertext (140b)  : 6B8EA06C9D333C4E0BD10E6999F3D251753
+  Decryption recovers: 80000000000000000000000000000000  [OK]
+  Integrity verified : True
+--------------------------------------------------------------------------------------------
